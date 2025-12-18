@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<notebook>
+  <offices>
+    <office code="MSC">Московский офис</office>
+    <office code="SPB">Санкт-Петербургский офис</office>
+    <!-- ОШИБКА: дублирование кода -->
+    <office code="MSC">Главный офис</office>
+  </offices>
+  
+  <person id="001" office="MSC">
+    <name>
+      <first>Иван</first>
+      <surname>Петров</surname>
+    </name>
+    <address>
+      <city>Москва</city>
+      <street>Ленина</street>
+      <!-- ОШИБКА: индекс содержит буквы -->
+      <index>12345а</index>
+    </address>
+    <phones>
+      <!-- ОШИБКА: неверный формат телефона -->
+      <phone>123-456-789</phone>
+      <!-- ОШИБКА: недопустимое значение атрибута -->
+      <phone type="мобильный">987-65-43</phone>
+    </phones>
+  </person>
+  
+  <!-- ОШИБКА: дублирование ID -->
+  <person id="001" office="SPB">
+    <name>
+      <first>Мария</first>
+      <!-- ОШИБКА: отсутствует обязательный элемент surname -->
+    </name>
+    <address>
+      <!-- ОШИБКА: элементы в неправильном порядке и отсутствует street -->
+      <index>190000</index>
+      <city>Санкт-Петербург</city>
+    </address>
+    <phones>
+      <phone type="work">111-22-33</phone>
+      <!-- ОШИБКА: недопустимое значение атрибута -->
+      <phone type="personal">222-33-44</phone>
+    </phones>
+  </person>
+  
+  <!-- ОШИБКА: ссылка на несуществующий офис -->
+  <person id="003" office="EKB">
+    <name>
+      <first>Алексей</first>
+      <surname>Сидоров</surname>
+    </name>
+    <address>
+      <city>Екатеринбург</city>
+      <street>Малышева</street>
+      <!-- ОШИБКА: индекс слишком длинный -->
+      <index>6200000</index>
+    </address>
+    <phones>
+      <!-- ОШИБКА: пустой элемент phone -->
+      <phone></phone>
+    </phones>
+  </person>
+  
+  <!-- ОШИБКА: отсутствует обязательный атрибут office -->
+  <person id="004">
+    <name>
+      <first>Ольга</first>
+      <surname>Иванова</surname>
+    </name>
+    <address>
+      <!-- ОШИБКА: недостаточно элементов (отсутствует city) -->
+      <street>Гагарина</street>
+      <index>630000</index>
+    </address>
+    <phones>
+      <!-- ОШИБКА: атрибут type с недопустимым значением -->
+      <phone type="office">555-66-77</phone>
+      <phone type="home">555-88-99</phone>
+    </phones>
+  </person>
+  
+  <person id="005" office="MSC">
+    <name>
+      <!-- ОШИБКА: элементы first и surname перепутаны местами -->
+      <surname>Козлов</surname>
+      <first>Дмитрий</first>
+    </name>
+    <address>
+      <city>Казань</city>
+      <street>Баумана</street>
+      <!-- ОШИБКА: индекс слишком короткий -->
+      <index>42000</index>
+    </address>
+    <phones>
+      <!-- ОШИБКА: неверный формат (отсутствуют дефисы) -->
+      <phone>123456789</phone>
+      <!-- ОШИБКА: правильный формат, но недопустимый тип -->
+      <phone type="business">111-22-33</phone>
+    </phones>
+  </person>
+  
+  <!-- ОШИБКА: человек без телефонов (элемент phones пустой) -->
+  <person id="006" office="SPB">
+    <name>
+      <first>Анна</first>
+      <surname>Смирнова</surname>
+    </name>
+    <address>
+      <city>Новосибирск</city>
+      <street>Красный проспект</street>
+      <!-- ОШИБКА: индекс содержит не только цифры -->
+      <index>630-123</index>
+    </address>
+    <phones>
+      <!-- Пустой элемент phones -->
+    </phones>
+  </person>
+  
+  <!-- ОШИБКА: неправильный формат телефона и индекса -->
+  <person id="007" office="MSC">
+    <name>
+      <first>Сергей</first>
+      <surname>Волков</surname>
+    </name>
+    <address>
+      <!-- ОШИБКА: все три элемента, но индекс в неправильном формате -->
+      <city>Ростов-на-Дону</city>
+      <street>Большая Садовая</street>
+      <index>abc123</index>
+    </address>
+    <phones>
+      <!-- ОШИБКА: несколько ошибок в одном phone -->
+      <phone type="работа">999-88-77</phone>
+      <!-- ОШИБКА: формат 2-3-2 вместо 3-2-2 -->
+      <phone type="home">88-777-66</phone>
+    </phones>
+  </person>
+</notebook>
